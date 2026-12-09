@@ -48,6 +48,8 @@
       background: #ffffff0d; border: 1px solid #ffffff14; border-radius: 16px; padding: 10px 14px;
     }
     ul.features img { width: 48px; height: 48px; border-radius: 12px; flex: none; }
+    .stores { color: var(--muted); font-size: 15px; }
+    .stores a { color: var(--gold); font-weight: 600; }
     footer { margin-top: auto; padding-top: 32px; font-size: 13px; color: var(--muted); }
     footer a { color: var(--muted); }
     [data-lang] { display: none; }
@@ -64,12 +66,14 @@
     <img class="logo" src="img/icon.png" alt="Casting Quiz">
     <h1>Casting Quiz</h1>
     <p class="tagline">
-      <span data-lang="fr">Trouvez le film à partir de son casting !</span>
-      <span data-lang="en">Guess the movie from its cast!</span>
+      <span data-lang="fr">Devinez un film à partir de son casting !</span>
+      <span data-lang="en">Guess a movie title by its casting!</span>
     </p>
 
-    <p data-lang="fr">Des acteurs, des personnages… mais quel est le film ? Testez votre culture ciné sur des centaines de films, grimpez dans les classements et défiez vos amis.</p>
-    <p data-lang="en">Actors, characters… but which movie is it? Test your film knowledge on hundreds of movies, climb the leaderboards and challenge your friends.</p>
+    <p data-lang="fr">On vous propose l'acteur du deuxième rôle, puis l'acteur du premier rôle et enfin l'année et le réalisateur du film. Plus vous répondez vite parmi les choix, plus vous engrangez de points. Ces points servent à débloquer les niveaux de difficulté et à vous mesurer sur un classement international.</p>
+    <p data-lang="en">You are given the supporting role actor, then the main role actor and finally the year and the director of the movie. The faster you answer among the choices, the more points you earn. These points unlock the difficulty levels and let you compete on an international leaderboard.</p>
+    <p data-lang="fr"><strong>Le principe est simple, mais le challenge est réel !</strong></p>
+    <p data-lang="en"><strong>The principle is simple, but the challenge is real!</strong></p>
 
     <a class="play" href="play/">
       <span data-lang="fr">▶ Jouer</span>
@@ -82,19 +86,26 @@
 
     <ul class="features">
       <li><img src="img/b_cq_01.png" alt="">
-        <span data-lang="fr">Des centaines de films, du blockbuster au classique</span>
-        <span data-lang="en">Hundreds of movies, from blockbusters to classics</span></li>
+        <span data-lang="fr">Des centaines de films à reconnaître</span>
+        <span data-lang="en">Hundreds of movies to recognise</span></li>
       <li><img src="img/b_cq_02.png" alt="">
-        <span data-lang="fr">Plusieurs niveaux de difficulté</span>
-        <span data-lang="en">Several difficulty levels</span></li>
+        <span data-lang="fr">Des niveaux de difficulté à débloquer</span>
+        <span data-lang="en">Difficulty levels to unlock</span></li>
       <li><img src="img/b_cq_04.png" alt="">
-        <span data-lang="fr">Classements en ligne</span>
-        <span data-lang="en">Online leaderboards</span></li>
+        <span data-lang="fr">Un classement international</span>
+        <span data-lang="en">An international leaderboard</span></li>
       <li><img src="img/b_cq_05.png" alt="">
         <span data-lang="fr">En français, anglais et espagnol</span>
         <span data-lang="en">In English, French and Spanish</span></li>
     </ul>
   </main>
+
+  <section class="stores">
+    <span data-lang="fr">Aussi sur mobile :</span>
+    <span data-lang="en">Also on mobile:</span>
+    <a href="https://play.google.com/store/apps/details?id=com.FRays.CastingQuiz">Android</a> ·
+    <a href="https://apps.apple.com/app/id1518622159">iOS</a>
+  </section>
 
   <footer>© F-Rays · Casting Quiz</footer>
 
