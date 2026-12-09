@@ -1,0 +1,11 @@
+{
+  "name": "Casting Quiz",
+  "short_name": "Casting Quiz",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "portrait",
+  "background_color": "#021018",
+  "theme_color": "#062a40",
+  "icons": [{ "src": "../img/icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }]
+}

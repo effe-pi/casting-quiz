@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Casting Quiz</title>
+  <meta name="description" content="Casting Quiz : retrouvez le film à partir de son casting. Find the movie from its cast.">
+  <meta property="og:title" content="Casting Quiz">
+  <meta property="og:description" content="Retrouvez le film à partir de son casting. Find the movie from its cast.">
+  <meta property="og:image" content="img/icon.png">
+  <meta name="theme-color" content="#062a40">
+  <link rel="icon" type="image/png" href="img/icon.png">
+  <link rel="apple-touch-icon" href="img/icon.png">
+  <style>
+    :root { --gold: #ffcc00; --ink: #e9f1f7; --muted: #9fb6c6; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      color: var(--ink);
+      background: #021018 linear-gradient(90deg, #04506a 0%, #012a45 45%, #00141c 100%) fixed;
+      display: flex; flex-direction: column; align-items: center;
+      padding: max(24px, env(safe-area-inset-top)) 20px max(24px, env(safe-area-inset-bottom));
+      text-align: center;
+    }
+    .lang { align-self: flex-end; display: flex; gap: 6px; }
+    .lang button {
+      background: none; border: 1px solid #ffffff33; color: var(--muted);
+      border-radius: 999px; padding: 4px 12px; font: inherit; font-size: 14px; cursor: pointer;
+    }
+    .lang button[aria-pressed="true"] { color: #00141c; background: var(--gold); border-color: var(--gold); }
+    main { max-width: 560px; width: 100%; margin-top: 4vh; }
+    .logo { width: 168px; height: 168px; border-radius: 36px; box-shadow: 0 12px 40px #0008; }
+    h1 { font-size: clamp(36px, 9vw, 56px); margin: 24px 0 8px; letter-spacing: .5px; }
+    .tagline { font-size: 20px; color: var(--gold); margin: 0 0 20px; font-weight: 600; }
+    p { line-height: 1.55; color: var(--ink); }
+    .play {
+      display: inline-block; margin: 20px 0 8px; padding: 16px 48px;
+      background: var(--gold); color: #00141c; text-decoration: none;
+      font-size: 22px; font-weight: 800; border-radius: 999px;
+      box-shadow: 0 8px 24px #ffcc0040; transition: transform .1s;
+    }
+    .play:hover { transform: scale(1.04); }
+    .hint { font-size: 14px; color: var(--muted); margin-top: 4px; }
+    ul.features { list-style: none; padding: 0; margin: 32px 0; display: grid; gap: 12px; text-align: left; }
+    ul.features li {
+      display: flex; gap: 14px; align-items: center;
+      background: #ffffff0d; border: 1px solid #ffffff14; border-radius: 16px; padding: 10px 14px;
+    }
+    ul.features img { width: 48px; height: 48px; border-radius: 12px; flex: none; }
+    footer { margin-top: auto; padding-top: 32px; font-size: 13px; color: var(--muted); }
+    footer a { color: var(--muted); }
+    [data-lang] { display: none; }
+    html[lang="fr"] [data-lang="fr"], html[lang="en"] [data-lang="en"] { display: revert; }
+  </style>
+</head>
+<body>
+  <div class="lang" role="group" aria-label="Langue / Language">
+    <button type="button" data-set="fr">FR</button>
+    <button type="button" data-set="en">EN</button>
+  </div>
+
+  <main>
+    <img class="logo" src="img/icon.png" alt="Casting Quiz">
+    <h1>Casting Quiz</h1>
+    <p class="tagline">
+      <span data-lang="fr">Trouvez le film à partir de son casting !</span>
+      <span data-lang="en">Guess the movie from its cast!</span>
+    </p>
+
+    <p data-lang="fr">Des acteurs, des personnages… mais quel est le film ? Testez votre culture ciné sur des centaines de films, grimpez dans les classements et défiez vos amis.</p>
+    <p data-lang="en">Actors, characters… but which movie is it? Test your film knowledge on hundreds of movies, climb the leaderboards and challenge your friends.</p>
+
+    <a class="play" href="play/">
+      <span data-lang="fr">▶ Jouer</span>
+      <span data-lang="en">▶ Play</span>
+    </a>
+    <div class="hint">
+      <span data-lang="fr">Gratuit, dans le navigateur, sur mobile et ordinateur.</span>
+      <span data-lang="en">Free, in your browser, on phone and desktop.</span>
+    </div>
+
+    <ul class="features">
+      <li><img src="img/b_cq_01.png" alt="">
+        <span data-lang="fr">Des centaines de films, du blockbuster au classique</span>
+        <span data-lang="en">Hundreds of movies, from blockbusters to classics</span></li>
+      <li><img src="img/b_cq_02.png" alt="">
+        <span data-lang="fr">Plusieurs niveaux de difficulté</span>
+        <span data-lang="en">Several difficulty levels</span></li>
+      <li><img src="img/b_cq_04.png" alt="">
+        <span data-lang="fr">Classements en ligne</span>
+        <span data-lang="en">Online leaderboards</span></li>
+      <li><img src="img/b_cq_05.png" alt="">
+        <span data-lang="fr">En français, anglais et espagnol</span>
+        <span data-lang="en">In English, French and Spanish</span></li>
+    </ul>
+  </main>
+
+  <footer>© F-Rays · Casting Quiz</footer>
+
+  <script>
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem("cq-lang"); } catch (e) {}
+      var lang = saved || ((navigator.language || "fr").toLowerCase().indexOf("fr") === 0 ? "fr" : "en");
+      function set(l) {
+        document.documentElement.lang = l;
+        document.querySelectorAll(".lang button").forEach(function (b) {
+          b.setAttribute("aria-pressed", b.dataset.set === l ? "true" : "false");
+        });
+        try { localStorage.setItem("cq-lang", l); } catch (e) {}
+      }
+      document.querySelectorAll(".lang button").forEach(function (b) {
+        b.addEventListener("click", function () { set(b.dataset.set); });
+      });
+      set(lang);
+    })();
+  </script>
+</body>
+</html>
