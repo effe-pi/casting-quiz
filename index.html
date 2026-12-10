@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -104,7 +104,7 @@
     (function () {
       var saved = null;
       try { saved = localStorage.getItem("cq-lang"); } catch (e) {}
-      var lang = saved || ((navigator.language || "fr").toLowerCase().indexOf("fr") === 0 ? "fr" : "en");
+      var lang = saved === "fr" ? "fr" : "en"; // English unless the visitor picked FR
       function set(l) {
         document.documentElement.lang = l;
         document.querySelectorAll(".lang button").forEach(function (b) {
