@@ -34,7 +34,8 @@
         max-height: calc(100vw * 960 / 540);
         display: block;
         outline: none;
-        background: url('Build/web.jpg') center / cover;
+        /* Loading: the game's own background colour (Theme.Ink), no splash picture. */
+        background: #14110F;
       }
       /* Phones and tablets: use the whole visible area, the UI layout stretches to fit. */
       body.mobile #unity-canvas {
@@ -107,19 +108,53 @@
         window.visualViewport.addEventListener("scroll", resetScroll);
       }
 
-      createUnityInstance(document.querySelector("#unity-canvas"), {
-        arguments: [],
-        dataUrl: "Build/web.data.unityweb",
-        frameworkUrl: "Build/web.framework.js.unityweb",
-        codeUrl: "Build/web.wasm.unityweb",
-        streamingAssetsUrl: "StreamingAssets",
-        companyName: "F-Rays",
-        productName: "Casting Quiz",
-        productVersion: "1.2",
-      }).then((unityInstance) => {
-        resetScroll();
-      }).catch((message) => {
-        alert(message);
+      // ---- Save wipe --------------------------------------------------------------
+      // Everything the game keeps in this browser (save, language, Game Jolt login)
+      // lives in the "/idbfs" IndexedDB database. To make a release start every player
+      // from zero, raise SAVE_WIPE (0 -> 1 -> 2 ...): each browser deletes its data once,
+      // the next time it opens the game, then remembers that number in localStorage.
+      // Leave the number alone and nothing is deleted. 0 = never wiped.
+      var SAVE_WIPE = 1;
+
+      function wipeSavesIfNeeded() {
+        return new Promise(function (resolve) {
+          var done = false;
+          function finish() {
+            if (done) return;
+            done = true;
+            try {
+              localStorage.clear();
+              sessionStorage.clear();
+              localStorage.setItem("cq-save-wipe", String(SAVE_WIPE));
+            } catch (e) {}
+            resolve();
+          }
+          try {
+            if (SAVE_WIPE <= 0 || localStorage.getItem("cq-save-wipe") === String(SAVE_WIPE)) return resolve();
+            var request = indexedDB.deleteDatabase("/idbfs");
+            request.onsuccess = request.onerror = request.onblocked = finish;
+            setTimeout(finish, 3000); // never hold the game back
+          } catch (e) {
+            resolve();
+          }
+        });
+      }
+
+      wipeSavesIfNeeded().then(function () {
+        createUnityInstance(document.querySelector("#unity-canvas"), {
+          arguments: [],
+          dataUrl: "Build/web.data.unityweb",
+          frameworkUrl: "Build/web.framework.js.unityweb",
+          codeUrl: "Build/web.wasm.unityweb",
+          streamingAssetsUrl: "StreamingAssets",
+          companyName: "F-Rays",
+          productName: "Casting Quiz",
+          productVersion: "0.2.1",
+        }).then((unityInstance) => {
+          resetScroll();
+        }).catch((message) => {
+          alert(message);
+        });
       });
     </script>
   </body>
