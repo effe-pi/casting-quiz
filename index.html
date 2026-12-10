@@ -8,17 +8,17 @@
   <meta property="og:title" content="Casting Quiz">
   <meta property="og:description" content="Retrouvez le film à partir de son casting. Find the movie from its cast.">
   <meta property="og:image" content="img/icon.png">
-  <meta name="theme-color" content="#062a40">
+  <meta name="theme-color" content="#14110F">
   <link rel="icon" type="image/png" href="img/icon.png">
   <link rel="apple-touch-icon" href="img/icon.png">
   <style>
-    :root { --gold: #ffcc00; --ink: #e9f1f7; --muted: #9fb6c6; }
+    :root { --gold: #F2B53A; --gold-shadow: #A8741A; --ink: #F5EEDC; --muted: #9C9384; --card: #2A231E; --bg: #14110F; }
     * { box-sizing: border-box; }
     html, body { margin: 0; min-height: 100%; }
     body {
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       color: var(--ink);
-      background: #021018 linear-gradient(90deg, #04506a 0%, #012a45 45%, #00141c 100%) fixed;
+      background: var(--bg) radial-gradient(ellipse at 50% 0%, #2A231E 0%, #14110F 70%) fixed;
       display: flex; flex-direction: column; align-items: center;
       padding: max(24px, env(safe-area-inset-top)) 20px max(24px, env(safe-area-inset-bottom));
       text-align: center;
@@ -28,24 +28,42 @@
       background: none; border: 1px solid #ffffff33; color: var(--muted);
       border-radius: 999px; padding: 4px 12px; font: inherit; font-size: 14px; cursor: pointer;
     }
-    .lang button[aria-pressed="true"] { color: #00141c; background: var(--gold); border-color: var(--gold); }
+    .lang button[aria-pressed="true"] { color: var(--bg); background: var(--gold); border-color: var(--gold); }
     main { max-width: 560px; width: 100%; margin-top: 4vh; }
-    .logo { width: 168px; height: 168px; border-radius: 36px; box-shadow: 0 12px 40px #0008; }
-    h1 { font-size: clamp(36px, 9vw, 56px); margin: 24px 0 8px; letter-spacing: .5px; }
+    /* Marquee sign with chasing bulbs, as on the game's loading screen */
+    .marquee {
+      position: relative; width: min(84vw, 360px); margin: 8px auto 20px; padding: 28px 18px;
+      border-radius: 14px; background: var(--card); border: 3px solid var(--gold-shadow);
+      box-shadow: 0 0 40px rgba(242, 181, 58, .18), inset 0 0 24px rgba(0, 0, 0, .5);
+    }
+    h1 {
+      margin: 0; font-size: min(11vw, 48px); font-weight: 900; letter-spacing: .06em; line-height: 1.05;
+      color: var(--gold); text-shadow: 0 0 14px rgba(242, 181, 58, .55), 0 3px 0 var(--gold-shadow);
+      animation: glow 2.4s ease-in-out infinite;
+    }
+    .bulb {
+      position: absolute; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%;
+      background: #5A4A30; animation: chase 1.2s linear infinite;
+    }
+    @keyframes chase {
+      0%, 100% { background: #5A4A30; box-shadow: none; }
+      8%, 30% { background: #FFE7A8; box-shadow: 0 0 8px 2px rgba(242, 181, 58, .9); }
+    }
+    @keyframes glow { 0%, 100% { opacity: 1; } 50% { opacity: .82; } }
     .tagline { font-size: 20px; color: var(--gold); margin: 0 0 20px; font-weight: 600; }
     p { line-height: 1.55; color: var(--ink); }
     .play {
       display: inline-block; margin: 20px 0 8px; padding: 16px 48px;
-      background: var(--gold); color: #00141c; text-decoration: none;
+      background: var(--gold); color: var(--bg); text-decoration: none;
       font-size: 22px; font-weight: 800; border-radius: 999px;
-      box-shadow: 0 8px 24px #ffcc0040; transition: transform .1s;
+      box-shadow: 0 5px 0 var(--gold-shadow), 0 8px 24px #F2B53A40; transition: transform .1s;
     }
     .play:hover { transform: scale(1.04); }
     .hint { font-size: 14px; color: var(--muted); margin-top: 4px; }
     ul.features { list-style: none; padding: 0; margin: 32px 0; display: grid; gap: 12px; text-align: left; }
     ul.features li {
       display: flex; gap: 14px; align-items: center;
-      background: #ffffff0d; border: 1px solid #ffffff14; border-radius: 16px; padding: 10px 14px;
+      background: var(--card); border: 1px solid #ffffff10; border-radius: 16px; padding: 10px 14px;
     }
     ul.features img { width: 48px; height: 48px; border-radius: 12px; flex: none; }
     footer { margin-top: auto; padding-top: 32px; font-size: 13px; color: var(--muted); }
@@ -61,8 +79,7 @@
   </div>
 
   <main>
-    <img class="logo" src="img/icon.png" alt="Casting Quiz">
-    <h1>Casting Quiz</h1>
+    <div class="marquee" id="marquee"><h1>CASTING<br>QUIZ</h1></div>
     <p class="tagline">
       <span data-lang="fr">Devinez un film à partir de son casting !</span>
       <span data-lang="en">Guess a movie title by its casting!</span>
@@ -101,6 +118,26 @@
   <footer>© F-Rays · Casting Quiz<span id="version"></span></footer>
 
   <script>
+    // Bulbs all around the marquee sign, lit one after another (chasing lights)
+    (function () {
+      var sign = document.getElementById("marquee");
+      var across = 10, down = 5, n = 0, total = 2 * (across + down);
+      function bulb(fx, fy) {
+        var b = document.createElement("span");
+        b.className = "bulb";
+        b.style.left = "calc(9px + " + fx + " * (100% - 18px))";
+        b.style.top = "calc(9px + " + fy + " * (100% - 18px))";
+        b.style.animationDelay = (-(total - n) / total * 1.2).toFixed(3) + "s";
+        sign.appendChild(b);
+        n++;
+      }
+      var i;
+      for (i = 0; i < across; i++) bulb(i / across, 0);
+      for (i = 0; i < down; i++) bulb(1, i / down);
+      for (i = 0; i < across; i++) bulb(1 - i / across, 1);
+      for (i = 0; i < down; i++) bulb(0, 1 - i / down);
+    })();
+
     (function () {
       var saved = null;
       try { saved = localStorage.getItem("cq-lang"); } catch (e) {}
