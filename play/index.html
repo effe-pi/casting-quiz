@@ -244,7 +244,7 @@
       // from zero, raise SAVE_WIPE (0 -> 1 -> 2 ...): each browser deletes its data once,
       // the next time it opens the game, then remembers that number in localStorage.
       // Leave the number alone and nothing is deleted. 0 = never wiped.
-      var SAVE_WIPE = 2;
+      var SAVE_WIPE = 3;
 
       function wipeSavesIfNeeded() {
         return new Promise(function (resolve) {
@@ -301,7 +301,7 @@
           streamingAssetsUrl: "StreamingAssets",
           companyName: "F-Rays",
           productName: "Casting Quiz",
-          productVersion: "0.2.2",
+          productVersion: "0.3.0",
         }, onProgress).then((unityInstance) => {
           hideSplash();
           resetScroll();
