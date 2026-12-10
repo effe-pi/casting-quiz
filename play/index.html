@@ -244,7 +244,7 @@
       // from zero, raise SAVE_WIPE (0 -> 1 -> 2 ...): each browser deletes its data once,
       // the next time it opens the game, then remembers that number in localStorage.
       // Leave the number alone and nothing is deleted. 0 = never wiped.
-      var SAVE_WIPE = 1;
+      var SAVE_WIPE = 2;
 
       function wipeSavesIfNeeded() {
         return new Promise(function (resolve) {
